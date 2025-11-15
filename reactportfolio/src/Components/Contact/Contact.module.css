@@ -1,0 +1,258 @@
+:root {
+  --accent: #00e6e6;
+  --accent-gradient: linear-gradient(90deg, #00c6ff, #0072ff);
+  --card-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-light: rgba(230, 240, 255, 0.85);
+}
+
+.contactSection {
+  padding: 80px 20px;
+  background: transparent; /* galaxy shows through */
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 380px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+
+/* Left Panel */
+.asidePanel {
+  background: linear-gradient(180deg, #2563eb 0%, #06b6d4 100%);
+  padding: 32px;
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.asidePanel h2 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.asideLead {
+  opacity: 0.95;
+  margin-bottom: 16px;
+  font-size: 15px;
+}
+.infoBlock {
+  margin-bottom: 18px;
+}
+.infoBlock h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.infoBlock p {
+  margin: 0;
+  opacity: 0.9;
+  line-height: 1.5;
+}
+.socialLinks {
+  margin-top: 14px;
+}
+.socialLinks a {
+  font-size: 22px;
+  margin-right: 12px;
+  color: #fff;
+  opacity: 0.9;
+  transition: 0.3s;
+}
+.socialLinks a:hover {
+  opacity: 1;
+  transform: scale(1.2);
+}
+
+/* Right Panel (Form) */
+.formPanel {
+  background: var(--card-bg);
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid var(--glass-border);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 18px 40px rgba(4, 0, 253, 0.5);
+}
+.formGrid {
+  display: grid;
+  gap: 16px;
+}
+.colRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+/* Inputs */
+.formGrid input,
+.formGrid textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.07);
+  color: #fff;
+  font-size: 15px;
+  transition: 0.3s;
+}
+.formGrid input::placeholder,
+.formGrid textarea::placeholder {
+  color: rgba(255, 255, 255, 0.6);
+}
+.formGrid input:focus,
+.formGrid textarea:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+  background: rgba(255, 255, 255, 0.1);
+}
+.formGrid textarea {
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Checkbox styling */
+.checkbox {
+  display: flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-light);
+  gap: 10px;
+  cursor: pointer;
+}
+.checkbox input {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: transparent;
+  position: relative;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+.checkbox input:checked {
+  background: var(--accent-gradient);
+  border-color: transparent;
+}
+.checkbox input:checked::after {
+  content: "✔";
+  position: absolute;
+  top: -3px;
+  left: 6px;
+  font-size: 26px;
+  color: white;
+}
+
+/* Button */
+.sendLarge {
+  grid-column: 1 / -1;
+  padding: 16px;
+  background: var(--accent-gradient);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 16px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  box-shadow: 0 12px 36px rgba(0, 198, 255, 0.25);
+  cursor: pointer;
+  transition: 0.3s;
+}
+.sendLarge:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 40px rgba(0, 198, 255, 0.35);
+}
+
+@media (max-width: 980px) {
+  .container {
+    grid-template-columns: 1fr;
+  }
+  .colRow {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Common icon style for info blocks */
+.infoBlock h4 {
+  margin: 0 0 6px;
+  font-size: 15px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Location Icon */
+.infoBlock.location h4::before {
+  content: "";
+  display: inline-block;
+  width: 18px;
+  height: 18px;
+  background: url("/icons/location.png") no-repeat center;
+  background-size: contain;
+}
+
+/* Phone Icon */
+.infoBlock.phone h4::before {
+  content: " ";
+  display: inline-block;
+  width: 18px;
+  height: 800px;
+  background: url("/icons/phone.png") no-repeat center;
+  background-size: contain;
+}
+
+/* Email Icon */
+.infoBlock.email h4::before {
+  content: "";
+  display: inline-block;
+  width: 90px;
+  height: 18px;
+  background: url("/icons/email.png") no-repeat center;
+  background-size: contain;
+}
+
+
+
+.socialLinks {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+}
+
+.socialLinks a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  font-size: 18px;
+  transition: transform 0.18s ease, background 0.18s ease;
+}
+
+.socialLinks a:hover {
+  transform: translateY(-4px);
+  background: rgba(255, 255, 255, 0.12);
+}

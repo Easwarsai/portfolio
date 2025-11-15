@@ -1,0 +1,520 @@
+
+
+.skillsSection {
+  padding: 70px 20px;
+  color: #292939;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  background: transparent; /* app-level galaxy shows through */
+  position: relative;
+  overflow: visible;
+}
+
+/* Theme variables for skills section (adjust these to change category accents) */
+:root {
+  --skill-accent-default: #3ea6ff; /* cyan */
+  --skill-accent-lang: #06b6d4;    /* programming languages (teal) */
+  --skill-accent-course: #f43f5e;  /* courses (pink) */
+  --skill-accent-fullstack: #7c4dff;/* full-stack (purple) */
+  --skill-accent-db: #84cc16;      /* databases (lime) */
+  --skill-accent-tools: #06b6d4;   /* tools (teal) */
+  --skill-accent-platforms: #fb923c;/* platforms (orange) */
+  --skill-accent-soft: #a78bfa;    /* soft-skills (violet) */
+
+  --progress-text-color: rgba(255,255,255,0.95);
+}
+
+/* Icons */
+.icon { font-size: 54px; 
+  color: #5411e3;
+ margin-bottom: 16px;
+  filter: drop-shadow(0 0 12px rgba(250, 204, 21, 0.8));
+transition: transform 0.3s ease; }
+.icon:hover { transform: scale(1.2) rotate(-6deg); }
+
+/* Main title */
+.title {
+  font-size: 52px;
+  font-weight: 900;
+  margin-bottom: 14px;
+  border-bottom: 4px solid #f43f5e;
+  display: inline-block;
+  letter-spacing: 1.5px;
+  background: linear-gradient(to right, var(--skill-accent-default), #f43f5e);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtitle */
+.subtitle {
+  font-size: 20px;
+  color: #080b0e;
+  margin-bottom: 55px;
+  font-style: italic;
+}
+
+/* Grid layout */
+.skillsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 50px;
+  max-width: 1150px;
+  margin: 0 auto 75px auto;
+}
+
+/* Category cards */
+.category {
+  text-align: left;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 30px 36px;
+  border-radius: 22px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+  backdrop-filter: blur(14px);
+  transition: all 0.35s ease;
+  cursor: pointer;
+  border: 1px solid rgba(62,166,255,0.08);
+}
+.category:hover {
+  transform: translateY(-12px) scale(1.05);
+  box-shadow: 0 18px 60px rgba(62,166,255,0.12);
+  border: 1px solid rgba(62,166,255,0.28);
+}
+
+/* Category titles */
+.categoryTitle {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--skill-accent-default);
+  margin-bottom: 22px;
+  border-left: 6px solid rgba(253, 3, 3, 0.855);
+  padding-left: 12px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+
+/* Skill bars */
+.skillBar {
+  margin-bottom: 20px;
+}
+
+.skillLabel {
+  font-size: 15px;
+  margin-bottom: 6px;
+  display: block;
+  color: #d3d3d3;
+  font-weight: 600;
+}
+
+.progress {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  height: 18px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progressInner {
+  height: 100%;
+  background: linear-gradient(90deg, var(--skill-accent-default), #06b6d4);
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  color: rgb(10, 10, 10);
+  font-size: 12px;
+  font-weight: 700;
+  transition: width 0.5s ease-in-out;
+  position: relative;
+}
+
+/* show percentage text from data-percent attribute if present on progressInner */
+.progressInner[data-percent]::after {
+  content: attr(data-percent);
+  font-weight: 700;
+  color: var(--progress-text-color);
+  margin-left: 6px;
+}
+
+/* fallback: show percentage from skillLabel if data-percent provided there */
+.skillLabel[data-percent]::after {  
+  content: "  " attr(data-percent);
+  float: right;
+  color: var(--progress-text-color);
+  font-weight: 700;
+}
+
+/* Shine effect */
+.progressInner::after {
+  /* this pseudo-element is used for the shine; if progressInner also uses data-percent the selector above still applies */
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40px;
+  width: 40px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.4);
+  transform: skewX(-20deg);
+  animation: shine 2.8s infinite;
+}
+
+@keyframes shine {
+  0% {
+    left: -40px;
+  }
+  100% {
+    left: 100%;
+  }
+}
+/* keep stars from the app-level background visible */
+.skillsSection::before { content: none; }
+
+/* Twinkling bright stars */
+.skillsSection::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  opacity: 0.8;
+  animation: moveStars 120s linear infinite;
+  z-index: 0;
+}
+
+/* Slow star drift */
+@keyframes moveStars {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -10000px 5000px;
+  }
+}
+
+.skillsSection {
+  padding: 70px 20px;
+  color: #f4f4f5;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+  overflow: hidden;
+
+  /* Base galaxy gradient (brighter tones) */
+  background: radial-gradient(ellipse at bottom, #1e3a8a 0%, #0a0a1f 100%);
+}
+
+/* Category-specific accents: add the appropriate class to the .category container in markup
+  e.g. <div class="category lang"> for Programming Languages */
+.category.lang .categoryTitle { color: var(--skill-accent-lang); border-left-color: rgba(6,182,212,0.18); }
+.category.lang .progressInner { background: linear-gradient(90deg, var(--skill-accent-lang), #3ea6ff); }
+
+.category.course .categoryTitle { color: var(--skill-accent-course); border-left-color: rgba(244,63,94,0.18); }
+.category.course .progressInner { background: linear-gradient(90deg, var(--skill-accent-course), #f973a5); }
+
+.category.fullstack .categoryTitle { color: var(--skill-accent-fullstack); border-left-color: rgba(124,77,255,0.18); }
+.category.fullstack .progressInner { background: linear-gradient(90deg, var(--skill-accent-fullstack), #a78bfa); }
+
+.category.db .categoryTitle { color: var(--skill-accent-db); border-left-color: rgba(132,204,22,0.18); }
+.category.db .progressInner { background: linear-gradient(90deg, var(--skill-accent-db), #bef264); }
+
+.category.tools .categoryTitle { color: var(--skill-accent-tools); border-left-color: rgba(6,182,212,0.12); }
+.category.tools .progressInner { background: linear-gradient(90deg, var(--skill-accent-tools), #06b6d4); }
+
+.category.platforms .categoryTitle { color: var(--skill-accent-platforms); border-left-color: rgba(251,146,60,0.18); }
+.category.platforms .progressInner { background: linear-gradient(90deg, var(--skill-accent-platforms), #fb923c); }
+
+.category.softskills .categoryTitle { color: var(--skill-accent-soft); border-left-color: rgba(167,139,250,0.18); }
+.category.softskills .progressInner { background: linear-gradient(90deg, var(--skill-accent-soft), #c4b5fd); }
+
+/* Bright star layer */
+.skillsSection::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  opacity: 1; /* brighter stars */
+  animation: moveStars 200s linear infinite;
+  z-index: 0;
+}
+
+
+/* Star drift */
+@keyframes moveStars {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -5000px 2000px;
+  }
+}
+
+/* Twinkle animation */
+@keyframes twinkle {
+  0% { opacity: 0.4; }
+  100% { opacity: 0.9; }
+}
+
+/* Keep section content above galaxy */
+.skillsGrid,
+.title,
+.subtitle,
+.icon,
+.category {
+  position: relative;
+  z-index: 2;
+}
+
+
+
+.skillsSection {
+  padding: 70px 20px;
+  color: #f4f4f5;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  position: relative;
+  overflow: hidden;
+
+  /* Universe gradient background */
+  background: radial-gradient(ellipse at bottom, #0f172a 0%, #000010 100%);
+}
+
+/* Layered stars */
+.skillsSection::before,
+.skillsSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  z-index: 0;
+  animation: starDrift 180s linear infinite;
+}
+
+/* Second star layer for depth */
+.skillsSection::after {
+  opacity: 0.4;
+  animation-duration: 300s; /* slower layer */
+  transform: scale(1.2);
+}
+
+/* Star drift animation */
+@keyframes starDrift {
+  from {
+    background-position: 0 0;
+  }
+  to {
+    background-position: -8000px 4000px;
+  }
+}
+
+/* Add glowing nebulas */
+.skillsSection::before {
+  box-shadow: inset 0 0 300px rgba(59, 130, 246, 0.25),
+              inset 0 0 600px rgba(96, 165, 250, 0.15),
+              inset 0 0 900px rgba(147, 197, 253, 0.1);
+}
+
+/* Keep content above stars */
+.skillsGrid,
+.title,
+.subtitle,
+.icon,
+.category {
+  position: relative;
+  z-index: 2;
+}
+
+
+
+
+
+
+/* ---------- Universe / Galaxy / Starfield for .skillsSection ---------- */
+/* Paste this replacing your existing .skillsSection and star-related rules */
+
+:root{
+  --bg-deep: #000004;           /* deep space */
+  --nebula-1: rgba(138,43,226,0.12); /* purple */
+  --nebula-2: rgba(72, 61, 139,0.12); /* indigo */
+  --nebula-3: rgba(14,122,255,0.08);  /* blue */
+  --accent: #f43f5e;
+}
+
+/* Container */
+.skillsSection {
+  position: relative;
+  overflow: hidden;
+  padding: 70px 20px;
+  color: #f4f4f5;
+  text-align: center;
+  font-family: "Poppins", sans-serif;
+  background: linear-gradient(180deg, var(--bg-deep) 0%, #050014 60%, #000000 100%);
+}
+
+/* Layer ordering: everything in .skillsSection content should sit above layers */
+.skillsSection > * {
+  position: relative;
+  z-index: 4; /* content above star, nebula, and shooting star layers */
+}
+
+/* ---------- Nebula / Galaxy layer (soft, slow-moving colored clouds) ---------- */
+.skillsSection::before {
+  content: "";
+  position: absolute;
+  inset: -15% -10% -15% -10%;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(30% 18% at 10% 25%, var(--nebula-1) 0%, transparent 30%),
+    radial-gradient(40% 24% at 75% 30%, var(--nebula-2) 0%, transparent 32%),
+    radial-gradient(50% 30% at 50% 80%, var(--nebula-3) 0%, transparent 36%);
+  filter: blur(36px) saturate(120%);
+  opacity: 0.95;
+  animation: nebulaFloat 28s linear infinite;
+}
+
+@keyframes nebulaFloat {
+  0%   { transform: translate3d(0,0,0) scale(1); }
+  50%  { transform: translate3d(-5%,3%,0) scale(1.02); }
+  100% { transform: translate3d(0,0,0) scale(1); }
+}
+
+/* ---------- Distant star layers (parallax: tiny to medium) ---------- */
+/* Use three repeating-star layers with different sizes/speeds */
+.skillsSection::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background-image:
+    radial-gradient(rgba(255,255,255,0.9) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,0.6) 1px, transparent 1px),
+    radial-gradient(rgba(255,255,255,0.35) 1px, transparent 1px);
+  background-size: 220px 220px, 120px 120px, 60px 60px;
+  background-position: 10% 10%, 50% 20%, 80% 80%;
+  opacity: 0.95;
+  filter: blur(0.4px);
+  animation: starsDrift 140s linear infinite, starsFlicker 6s ease-in-out infinite;
+}
+
+/* Slight movement for parallax feeling */
+@keyframes starsDrift {
+  0%   { background-position: 0% 0%, 0% 0%, 0% 0%; }
+  100% { background-position: -30% 20%, -60% 10%, -20% -40%; }
+}
+
+/* Soft flicker on the medium-bright star layer (composite effect) */
+@keyframes starsFlicker {
+  0%, 100% { opacity: 0.92; }
+  50%      { opacity: 0.75; }
+}
+
+/* ---------- Tiny twinkling stars (individual sparkles using pseudo elements) */
+.skillsSection .star-sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff, rgba(255,255,255,0.6) 40%, transparent 70%);
+  box-shadow:
+    0 0 6px rgba(255,255,255,0.5),
+    0 0 10px rgba(250,204,21,0.08);
+  z-index: 3;
+  pointer-events: none;
+  transform: translate3d(0,0,0) scale(1);
+  animation: sparkle 2.6s infinite ease-in-out;
+  opacity: 0.0;
+}
+
+/* create a few positions — add more elements in HTML if you want more control */
+@keyframes sparkle {
+  0%   { opacity: 0; transform: scale(0.6) translateY(0); }
+  10%  { opacity: 1; transform: scale(1.2) translateY(-1px); }
+  50%  { opacity: 0.6; transform: scale(1) translateY(0); }
+  100% { opacity: 0; transform: scale(0.6) translateY(1px); }
+}
+
+/* ---------- Shooting stars (randomized path; uses a container pseudo-element technique) */
+.shooting-star {
+  position: absolute;
+  top: -10%;
+  left: -10%;
+  width: 2px;
+  height: 90px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.95), rgba(255,255,255,0.05));
+  transform: rotate(-25deg);
+  opacity: 0;
+  z-index: 5;
+  pointer-events: none;
+  filter: blur(0.5px);
+  box-shadow: 0 0 14px rgba(255,255,255,0.6);
+  animation: shoot 2s cubic-bezier(.35,.1,.25,1) infinite;
+  animation-delay: 3s;
+}
+
+/* Create a few variations using nth-child in HTML (or duplicate classes with different delays/positions) */
+.shooting-star.variant-1 {
+  left: 10%;
+  top: 5%;
+  transform: rotate(-20deg) scaleX(1.05);
+  animation-delay: 2s;
+}
+.shooting-star.variant-2 {
+  left: 70%;
+  top: -5%;
+  transform: rotate(-32deg) scaleX(1.1);
+  animation-delay: 8s;
+  animation-duration: 1.6s;
+}
+.shooting-star.variant-3 {
+  left: 40%;
+  top: -8%;
+  transform: rotate(-28deg) scaleX(0.9);
+  animation-delay: 12s;
+  animation-duration: 1.8s;
+}
+
+@keyframes shoot {
+  0%   { opacity: 0; transform: translate3d(0,0,0) rotate(-25deg) scaleX(1); }
+  10%  { opacity: 1; }
+  60%  { opacity: 1; transform: translate3d(120vw, 80vh, 0) rotate(-25deg) scaleX(1); }
+  100% { opacity: 0; transform: translate3d(140vw, 100vh, 0) rotate(-25deg) scaleX(1); }
+}
+
+/* ---------- Accessibility & performance notes ----------
+ - If you want to reduce CPU/GPU usage, increase animation durations (nebulaFloat, starsDrift)
+ - To disable shooting stars globally, set .shooting-star { display: none; }
+ - You can create multiple .star-sparkle elements in your HTML with inline style positioning:
+   <div class="star-sparkle" style="left:12%; top:22%; animation-delay:0.2s"></div>
+   <div class="star-sparkle" style="left:72%; top:42%; animation-delay:1.2s"></div>
+ - For shooting stars, add elements inside .skillsSection:
+   <div class="shooting-star variant-1"></div>
+   <div class="shooting-star variant-2"></div>
+   <div class="shooting-star variant-3"></div>
+------------------------------------------------------------ */
+
+/* ---------- FORCE: Use global app galaxy background ---------- */
+/* Put overrides at the end so they win over earlier duplicated rules */
+.skillsSection {
+  background: transparent !important; /* inherit app-level galaxy */
+  position: relative;
+  overflow: visible;
+}
+
+.skillsSection::before,
+.skillsSection::after {
+  content: none !important; /* disable local star layers */
+}
+
+.skillsGrid,
+.title,
+.subtitle,
+.icon,
+.category {
+  position: relative;
+  z-index: 2; /* keep content above global galaxy */
+}

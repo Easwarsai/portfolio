@@ -1,0 +1,111 @@
+@import "../../vars.css";
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 10%;
+  /* translucent nav so underlying galaxy shows through */
+  background: linear-gradient(180deg, rgba(5,10,18,0.55), rgba(5,10,18,0.35));
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  z-index: 1000;
+  box-shadow: 0 6px 24px rgba(2,6,23,0.45);
+}
+
+.title {
+  font-size: 30px;
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--color-text);
+  transition: color 0.3s ease;
+}
+
+.title:hover {
+  color: #38bdf8;
+}
+
+.menuBtn {
+  display: none;
+}
+
+.menu {
+  display: flex;
+}
+
+.menuItems {
+  display: flex;
+  gap: 47px;
+  list-style: none;
+}
+
+.menuItems a {
+  font-size: 15px;
+  color: var(--color-text);
+  text-decoration: none;
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.menuItems a:hover {
+  color: #38bdf8;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+}
+
+/* ✅ Highlight active section link */
+.active {
+  color: #38bdf8 !important;
+  text-shadow: 0 0 8px rgba(56, 189, 248, 0.8);
+}
+
+/* Mobile view */
+@media screen and (max-width: 830px) {
+  .navbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 10%;
+  }
+
+  .menu {
+    position: absolute;
+    right: 0;
+    top: 100%;
+    margin-right: 10%;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 11px;
+    z-index: 3;
+  }
+
+  .menuBtn {
+    display: block;
+    cursor: pointer;
+  }
+
+  .menuItems {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    gap: 13px;
+    border-radius: 10px;
+  /* make mobile menu translucent so it doesn't form a solid band */
+  background: linear-gradient(180deg, rgba(25,55,109,0.12), rgba(25,55,109,0.22));
+    padding: 24px 33px;
+    box-shadow: 0 0 10px rgba(56, 189, 248, 0.3);
+  }
+
+  .menuOpen {
+    display: flex;
+  }
+}
+
+/* Smooth scroll fallback */
+html {
+  scroll-behavior: smooth;
+}

@@ -1,0 +1,29 @@
+@import "./vars.css";
+
+/* Apply galaxy background at the app root so it shows behind every section */
+.App {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  color: var(--color-text);
+  overflow-x: hidden;
+  /* subtle galaxy gradient as the base */
+  background: radial-gradient(ellipse at bottom, #0b0f16 0%, #070714 100%);
+}
+
+.App::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: transparent url("https://www.transparenttextures.com/patterns/stardust.png") repeat;
+  opacity: 0.85;
+  animation: appMoveStars 260s linear infinite;
+  z-index: 0;
+  pointer-events: none;
+  filter: brightness(1.05) contrast(1.05);
+}
+
+@keyframes appMoveStars { from { background-position: 0 0; } to { background-position: -5000px 2000px; } }
+
+/* ensure page content sits above the star layer */
+.App > * { position: relative; z-index: 1; }
